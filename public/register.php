@@ -1,4 +1,7 @@
 <?php
+
+session_start();
+
 require_once '../config/db.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -21,7 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'password_hash' => $passwordHash
       ]);
 
-      echo "Registration successful. You can now log in.";
+      $_SESSION['success_message'] = 'Registration successful. You can now log in.';
+
+      header('Location: login.php');
+      exit;
+      
     } catch (PDOException $e) {
       if ($e->getCode() === '23000') {
         echo "Username already exists. Please choose a different username.";

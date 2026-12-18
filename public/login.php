@@ -53,7 +53,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <main>
     <h2>Login</h2>
+    <?php if (isset($_SESSION['success_message'])): ?>
+      <p role="status">
+        <?= htmlspecialchars($_SESSION['success_message']) ?>
+      </p>
 
+      <?php unset($_SESSION['success_message']); ?>
+    <?php endif; ?>
+
+    
     <form action="login.php" method="POST">
       <label for="username">Username:</label>
       <input type="text" id="username" name="username" required>
